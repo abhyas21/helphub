@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d4f4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230d6158'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>HelpHub AI — Community help, matched faster</title>
+  <style>
+    :root {
+      --ink:#142321; --muted:#647471; --bg:#f6f8f4; --card:#fff;
+      --brand:#0d6158; --brand-dark:#094a44; --brand-soft:#e4f3ef;
+      --line:#dce5e1; --warm:#f4aa59; --red:#cf3f4d; --red-soft:#fff0f1;
+      --shadow:0 18px 50px rgba(22,55,48,.10); --radius:22px;
+      --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid rgba(13,97,88,.22);outline-offset:2px}
+    .shell{width:min(1180px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(246,248,244,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,229,225,.8)}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:21px}
+    .mark{width:34px;height:34px;border-radius:11px;background:var(--brand);display:grid;place-items:center;color:white;box-shadow:0 8px 20px rgba(13,97,88,.25)}
+    .mark svg{width:20px}.nav-actions{display:flex;gap:10px;align-items:center}
+    .mode{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--muted);font-size:12px;font-weight:700}
+    .mode-dot{width:7px;height:7px;border-radius:50%;background:var(--warm)}.mode.live .mode-dot{background:#2ca77d;box-shadow:0 0 0 4px rgba(44,167,125,.12)}
+    .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--brand);color:#fff;box-shadow:0 9px 22px rgba(13,97,88,.20)}.btn-primary:hover{background:var(--brand-dark)}
+    .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-small{padding:9px 12px;font-size:13px}.btn:disabled{opacity:.58;cursor:wait;transform:none}
+    .hero{padding:68px 0 42px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,rgba(70,169,145,.13),transparent 68%);right:-80px;top:-160px;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand);background:var(--brand-soft);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-.065em;margin:20px 0 20px;max-width:800px}.hero p{font-size:18px;line-height:1.65;color:var(--muted);max-width:680px;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:18px;padding:20px 15px;box-shadow:0 10px 35px rgba(22,55,48,.06)}.stat strong{display:block;font-size:25px;letter-spacing:-.04em}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}
+    .emergency{display:flex;gap:12px;align-items:flex-start;background:#fff7eb;border:1px solid #f3d4a9;border-radius:15px;padding:13px 16px;margin-bottom:24px;color:#6e4b1d;font-size:13px;line-height:1.5}.emergency svg{flex:0 0 auto;margin-top:2px}
+    .workspace{display:grid;grid-template-columns:400px minmax(0,1fr);gap:26px;align-items:start;padding-bottom:80px}.side{position:sticky;top:96px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-pad{padding:25px}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.panel-head h2,.feed-head h2{font-size:21px;letter-spacing:-.035em;margin:0}.panel-head p,.feed-head p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+    .step{width:30px;height:30px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:850;display:grid;place-items:center;font-size:12px}
+    label{display:block;font-size:12px;font-weight:750;margin:15px 0 7px;color:#3d504c}.optional{font-weight:500;color:#8a9693}
+    input,textarea,select{width:100%;border:1px solid #cedbd6;border-radius:12px;background:#fbfcfb;color:var(--ink);padding:12px 13px;transition:.15s;border-color:.15s}textarea{min-height:112px;resize:vertical;line-height:1.5}
+    input:hover,textarea:hover,select:hover{border-color:#aebfba}input:focus,textarea:focus,select:focus{border-color:var(--brand);background:#fff;outline:3px solid rgba(13,97,88,.10)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:9px;align-items:center;margin:15px 0 0}.check input{width:auto}.check label{margin:0;font-weight:600;color:var(--muted)}
+    .submit{width:100%;margin-top:20px;padding:13px}.fine{font-size:11px;color:#889693;line-height:1.5;margin:10px 3px 0;text-align:center}
+    details.helper{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}details.helper summary{list-style:none;padding:17px 20px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center}details.helper summary::-webkit-details-marker{display:none}.plus{color:var(--brand);font-size:20px}.helper-body{padding:0 20px 20px;border-top:1px solid var(--line)}
+    .feed-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:17px}.feed-count{background:#eaf0ed;color:var(--muted);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:750}
+    .toolbar{display:flex;align-items:center;gap:9px;margin-bottom:15px}.toolbar select{width:auto;min-width:150px;background:#fff;padding:10px 34px 10px 12px;font-size:13px}.toolbar .refresh{margin-left:auto;width:40px;height:40px;padding:0;border-radius:12px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:19px;margin-bottom:13px;padding:20px;box-shadow:0 8px 25px rgba(25,57,50,.055);transition:.2s ease}.card:hover{border-color:#b9cbc5;box-shadow:0 12px 34px rgba(25,57,50,.09);transform:translateY(-1px)}
+    .card.urgency-critical{border-left:4px solid var(--red)}.card.urgency-high{border-left:4px solid #e3872f}.card.urgency-medium{border-left:4px solid #ca9e2b}.card.urgency-low{border-left:4px solid #6a8ea9}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.badges{display:flex;gap:7px;flex-wrap:wrap}.badge{padding:5px 8px;border-radius:8px;background:#f1f4f2;color:#52635f;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.055em}.badge.urgency-critical{background:var(--red-soft);color:var(--red)}.badge.urgency-high{background:#fff1e3;color:#b45d16}.badge.urgency-medium{background:#fff7dc;color:#856919}.badge.urgency-low{background:#edf4f8;color:#496c84}.badge.emergency-badge{background:var(--red);color:#fff}
+    .meta{color:#899691;font-size:11px}.summary{font-size:17px;font-weight:760;letter-spacing:-.018em;line-height:1.48;margin:15px 0 7px}.reason{font-size:13px;line-height:1.5;color:var(--muted);padding-left:18px;position:relative}.reason:before{content:"AI";position:absolute;left:0;top:2px;color:var(--brand);font-size:8px;font-weight:900}
+    .confidence{display:inline-flex;margin-top:10px;color:#74827f;font-size:11px}.details-toggle{border:0;background:none;color:var(--brand);font-size:12px;font-weight:750;padding:0;margin-top:12px}.full-desc{display:none;background:#f7f9f7;border-radius:12px;padding:13px;margin-top:10px;font-size:13px;line-height:1.55;color:#51615d}.full-desc.open{display:block}
+    .card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #edf1ef;padding-top:14px;margin-top:15px}.source{font-size:10px;color:#8b9895;text-transform:uppercase;letter-spacing:.05em;font-weight:700}.source b{color:var(--brand)}
+    .blood-select{width:auto;min-width:112px;padding:9px;font-size:12px}.match-actions{display:flex;gap:8px;align-items:center}.match-box{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.match-note{font-size:12px;color:var(--muted);margin-bottom:9px}.helper-row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-top:1px solid #edf1ef;font-size:13px}.helper-name{font-weight:800}.helper-sub{color:var(--muted);font-size:11px;margin-top:3px}.helper-contact{font-weight:750;color:var(--brand);text-align:right}
+    .empty{background:#fff;border:1px dashed #cbd8d3;border-radius:19px;padding:58px 20px;text-align:center;color:var(--muted)}.empty-icon{width:46px;height:46px;border-radius:15px;background:var(--brand-soft);display:grid;place-items:center;margin:0 auto 13px;color:var(--brand);font-size:22px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+    .skeleton{height:170px;border-radius:19px;margin-bottom:13px;background:linear-gradient(90deg,#eef2ef 25%,#f8faf8 45%,#eef2ef 65%);background-size:300% 100%;animation:shine 1.3s infinite}@keyframes shine{to{background-position:-100% 0}}
+    .toast{position:fixed;z-index:50;right:22px;bottom:22px;max-width:380px;background:#173b36;color:#fff;border-radius:14px;padding:14px 17px;box-shadow:0 18px 40px rgba(10,50,43,.28);font-size:13px;font-weight:650;opacity:0;transform:translateY(12px);pointer-events:none;transition:.24s}.toast.show{opacity:1;transform:none}.toast.error{background:#8e2933}
+    .emergency-modal{position:fixed;inset:0;background:rgba(12,29,26,.56);z-index:60;display:none;place-items:center;padding:20px}.emergency-modal.open{display:grid}.modal-card{width:min(500px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 28px 90px rgba(0,0,0,.25)}.modal-icon{width:48px;height:48px;border-radius:16px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:23px}.modal-card h3{font-size:24px;margin:16px 0 8px;letter-spacing:-.035em}.modal-card p{color:var(--muted);line-height:1.6;margin:0 0 18px}.modal-card .btn{width:100%}
+    @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.stats{max-width:540px}.workspace{grid-template-columns:1fr}.side{position:static}.hero{padding-top:48px}}
+    @media(max-width:600px){.shell{width:min(100% - 24px,1180px)}.nav{height:64px}.nav-actions .btn{display:none}.mode{font-size:0}.mode:after{content:"AI";font-size:11px}.hero{padding:38px 0 28px}h1{font-size:43px}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.panel-pad{padding:20px}.row{grid-template-columns:1fr}.feed-head{align-items:start}.toolbar{flex-wrap:wrap}.toolbar select{min-width:0;flex:1}.toolbar .refresh{margin-left:0}.card{padding:17px}.card-top{display:block}.card-top .meta{margin-top:9px}.card-footer{align-items:flex-start;flex-direction:column}.match-actions{width:100%}.match-actions .btn{flex:1}.blood-select{flex:1;min-width:0}.helper-row{flex-direction:column}.helper-contact{text-align:left}.toast{left:12px;right:12px;bottom:12px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Main navigation">
+      <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>HelpHub</div>
+      <div class="nav-actions">
+        <div class="mode" id="aiMode"><span class="mode-dot"></span><span id="aiModeText">Checking AI…</span></div>
+        <button class="btn btn-primary btn-small" type="button" onclick="document.getElementById('description').focus()">Post a request</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">Community-powered support</span>
+          <h1>Help finds the right people, faster.</h1>
+          <p>Describe what you need in your own words. HelpHub identifies the category, understands urgency, and surfaces the best nearby helpers.</p>
+        </div>
+        <div class="stats" aria-label="HelpHub highlights">
+          <div class="stat"><strong>10</strong><span>help categories</span></div>
+          <div class="stat"><strong>&lt;5s</strong><span>automatic triage</span></div>
+          <div class="stat"><strong id="helperCount">8</strong><span>available demo helpers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="emergency" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3.5v.5M10.3 4.9 2.7 18a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="disclaimer">HelpHub is a community matching service, not emergency dispatch. For immediate danger, contact local emergency services.</span></div>
+
+      <div class="workspace">
+        <aside class="side">
+          <section class="panel panel-pad" aria-labelledby="requestTitle">
+            <div class="panel-head"><div><h2 id="requestTitle">Ask for help</h2><p>Write naturally. AI will organize the details.</p></div><span class="step">01</span></div>
+            <form id="requestForm">
+              <label for="description">What do you need?</label>
+              <textarea id="description" minlength="5" maxlength="2000" required placeholder="Example: Need an O-negative blood donor for surgery tomorrow morning at City Hospital.">Need an O-negative blood donor for surgery tomorrow morning at City Hospital.</textarea>
+              <div class="row">
+                <div><label for="location">Location</label><input id="location" required minlength="2" value="Kakinada" placeholder="Kakinada"></div>
+                <div><label for="name">Your name <span class="optional">optional</span></label><input id="name" value="Anjali" placeholder="Anjali"></div>
+              </div>
+              <label for="contact">Contact <span class="optional">optional</span></label>
+              <input id="contact" placeholder="Phone or messaging handle">
+              <label for="categoryOverride">Category <span class="optional">optional override</span></label>
+              <select id="categoryOverride"><option value="">Let AI decide</option></select>
+              <div class="check"><input type="checkbox" id="anon"><label for="anon">Keep my name anonymous</label></div>
+              <button class="btn btn-primary submit" id="submitBtn" type="submit"><span>Analyze & post request</span><span aria-hidden="true">→</span></button>
+              <p class="fine">You can correct the AI category at any time before posting.</p>
+            </form>
+          </section>
+
+          <details class="helper" id="helperPanel">
+            <summary>Register as a helper <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="helper-body">
+              <form id="helperForm">
+                <div class="row"><div><label for="hname">Name</label><input id="hname" value="Demo Volunteer" required></div><div><label for="hlocation">Location</label><input id="hlocation" value="Kakinada" required></div></div>
+                <label for="hcontact">Contact</label><input id="hcontact" value="demo@helphub.local" required>
+                <label for="hcategories">Ways you can help <span class="optional">select one or more</span></label><select id="hcategories" multiple size="5" required></select>
+                <label for="hblood">Blood type <span class="optional">if donating blood</span></label>
+                <select id="hblood"><option value="">Not applicable</option><option>O-</option><option>O+</option><option>A-</option><option>A+</option><option>B-</option><option>B+</option><option>AB-</option><option>AB+</option></select>
+                <button class="btn btn-primary submit" id="helperBtn" type="submit">Join the helper pool</button>
+              </form>
+            </div>
+          </details>
+        </aside>
+
+        <section aria-labelledby="feedTitle">
+          <div class="feed-head"><div><h2 id="feedTitle">Community requests</h2><p>Urgent needs rise to the top, with transparent AI reasoning.</p></div><span class="feed-count" id="feedCount">Loading…</span></div>
+          <div class="toolbar" aria-label="Request filters">
+            <select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+            <select id="filterStatus" aria-label="Filter by status"><option value="">All statuses</option><option value="open">Open</option><option value="matched">Matched</option></select>
+            <button class="btn btn-ghost refresh" id="refreshBtn" type="button" aria-label="Refresh requests">↻</button>
+          </div>
+          <div id="feed" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="emergency-modal" id="emergencyModal" role="dialog" aria-modal="true" aria-labelledby="emergencyTitle">
+    <div class="modal-card"><div class="modal-icon">!</div><h3 id="emergencyTitle">This may be an emergency</h3><p>HelpHub can look for community helpers, but it is not emergency dispatch. Please contact your local emergency services now if anyone is in immediate danger.</p><button class="btn btn-primary" type="button" id="closeEmergency">I understand — continue</button></div>
+  </div>
+
+  <script>
+    const API = '';
+
+    const categoryLabels = {
+      blood_donor: 'Blood donor',
+      food: 'Food',
+      books_education: 'Books & education',
+      transport: 'Transport',
+      shelter_housing: 'Shelter & housing',
+      medical_supplies: 'Medical supplies',
+      volunteer_support: 'Volunteer support',
+      emotional_support: 'Emotional support',
+      financial_assistance: 'Financial assistance',
+      other: 'Other',
+    };
+
+    const byId = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      const element = document.createElement('div');
+      element.textContent = value || '';
+      return element.innerHTML;
+    }
+
+    function showToast(message, isError = false) {
+      const toast = byId('toast');
+      toast.textContent = message;
+      toast.className = `toast show${isError ? ' error' : ''}`;
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+
+    async function fetchJson(url, options) {
+      const response = await fetch(url, options);
+
+      if (!response.ok) {
+        let message = 'The request could not be completed.';
+
+        try {
+          const body = await response.json();
+          message = body.detail || message;
+        } catch {
+          // Some server errors do not include a JSON body.
+        }
+
+        throw new Error(message);
+      }
+
+      return response.json();
+    }
+
+    function addCategoryOptions(categories) {
+      const selectIds = ['hcategories', 'filterCategory', 'categoryOverride'];
+
+      for (const category of categories) {
+        const label = categoryLabels[category] || category;
+        const option = `<option value="${category}">${label}</option>`;
+
+        for (const selectId of selectIds) {
+          byId(selectId).insertAdjacentHTML('beforeend', option);
+        }
+      }
+    }
+
+    async function loadPageDetails() {
+      try {
+        const meta = await fetchJson(`${API}/api/meta`);
+
+        byId('disclaimer').textContent = meta.disclaimer;
+        byId('aiModeText').textContent =
+          meta.ai_mode === 'llm' ? 'Live AI triage' : 'Transparent fallback mode';
+
+        if (meta.ai_mode === 'llm') {
+          byId('aiMode').classList.add('live');
+        }
+
+        addCategoryOptions(meta.categories);
+
+        const helpers = await fetchJson(`${API}/api/helpers`);
+        const availableHelpers = helpers.filter((helper) => helper.is_available);
+        byId('helperCount').textContent = availableHelpers.length;
+      } catch {
+        showToast('Could not connect to HelpHub. Please refresh.', true);
+      }
+    }
+
+    function bloodTypePicker(request) {
+      if (request.category !== 'blood_donor') {
+        return '';
+      }
+
+      return `
+        <select class="blood-select" id="blood-${request.id}" aria-label="Recipient blood type">
+          <option value="">Blood type</option>
+          <option>O-</option><option>O+</option>
+          <option>A-</option><option>A+</option>
+          <option>B-</option><option>B+</option>
+          <option>AB-</option><option>AB+</option>
+        </select>`;
+    }
+
+    function requestCard(request) {
+      const category = categoryLabels[request.category] || request.category;
+      const postedAt = new Date(request.created_at).toLocaleString([], {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
+      const confidence = Math.round((request.category_confidence || 0) * 100);
+      const person = request.stay_anonymous ? 'Anonymous' : request.name;
+      const emergencyBadge = request.is_possible_emergency
+        ? '<span class="badge emergency-badge">Possible emergency</span>'
+        : '';
+      const contact = request.contact
+        ? ` · <strong>Contact:</strong> ${escapeHtml(request.contact)}`
+        : '';
+      const analysisSource = request.ai_source === 'llm' ? 'live AI' : 'fallback engine';
+
+      return `
+        <article class="card urgency-${request.urgency}" data-id="${request.id}">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge urgency-${request.urgency}">${escapeHtml(request.urgency)}</span>
+              <span class="badge">${escapeHtml(category)}</span>
+              <span class="badge" id="status-${request.id}">${escapeHtml(request.status)}</span>
+              ${emergencyBadge}
+            </div>
+            <span class="meta">${escapeHtml(postedAt)}</span>
+          </div>
+
+          <div class="summary">${escapeHtml(request.summary)}</div>
+          <div class="reason">${escapeHtml(request.urgency_reason)}</div>
+          <span class="confidence">Category confidence: ${confidence}%</span><br>
+
+          <button class="details-toggle" type="button" aria-expanded="false"
+                  onclick="toggleDetails('${request.id}', this)">
+            View full request ↓
+          </button>
+
+          <div class="full-desc" id="desc-${request.id}">
+            <strong>Request:</strong> ${escapeHtml(request.description)}<br>
+            <strong>Posted by:</strong> ${escapeHtml(person)} ·
+            <strong>Location:</strong> ${escapeHtml(request.location)}${contact}
+          </div>
+
+          <div class="card-footer">
+            <span class="source">Analyzed by <b>${analysisSource}</b></span>
+            <div class="match-actions">
+              ${bloodTypePicker(request)}
+              <button class="btn btn-primary btn-small" type="button"
+                      onclick="matchRequest('${request.id}')">
+                Find helpers →
+              </button>
+            </div>
+          </div>
+
+          <div class="match-box" id="match-${request.id}" hidden></div>
+        </article>`;
+    }
+
+    function toggleDetails(requestId, button) {
+      const details = byId(`desc-${requestId}`);
+      const isOpen = details.classList.toggle('open');
+
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.textContent = isOpen ? 'Hide full request ↑' : 'View full request ↓';
+    }
+
+    async function loadRequests() {
+      const query = new URLSearchParams();
+      const status = byId('filterStatus').value;
+      const category = byId('filterCategory').value;
+
+      if (status) query.set('status', status);
+      if (category) query.set('category', category);
+
+      try {
+        const requests = await fetchJson(`${API}/api/requests?${query}`);
+        const requestLabel = requests.length === 1 ? 'request' : 'requests';
+
+        byId('feedCount').textContent = `${requests.length} ${requestLabel}`;
+        byId('feed').innerHTML = requests.length
+          ? requests.map(requestCard).join('')
+          : `
+            <div class="empty">
+              <div class="empty-icon">♡</div>
+              <strong>No requests here yet</strong>
+              Try another filter, or post the first request for your community.
+            </div>`;
+      } catch (error) {
+        byId('feed').innerHTML = `
+          <div class="empty">
+            <strong>We could not load requests</strong>
+            Please check the server and try again.
+          </div>`;
+        showToast(error.message, true);
+      }
+    }
+
+    function helperRow(helper) {
+      const bloodType = helper.blood_type ? ` · ${escapeHtml(helper.blood_type)}` : '';
+
+      return `
+        <div class="helper-row">
+          <div>
+            <div class="helper-name">${escapeHtml(helper.name)}${bloodType}</div>
+            <div class="helper-sub">
+              ${escapeHtml(helper.location)} · ★ ${Number(helper.rating).toFixed(1)} ·
+              ${helper.completed_matches} past matches
+            </div>
+          </div>
+          <div class="helper-contact">${escapeHtml(helper.contact)}</div>
+        </div>`;
+    }
+
+    async function matchRequest(requestId) {
+      const query = new URLSearchParams();
+      const bloodType = byId(`blood-${requestId}`);
+      const results = byId(`match-${requestId}`);
+
+      if (bloodType && bloodType.value) {
+        query.set('blood_type', bloodType.value);
+      }
+
+      results.hidden = false;
+      results.innerHTML = '<div class="match-note">Searching the helper pool…</div>';
+
+      try {
+        const match = await fetchJson(
+          `${API}/api/requests/${requestId}/match?${query}`,
+          { method: 'POST' },
+        );
+
+        byId(`status-${requestId}`).textContent = match.helpers.length ? 'matched' : 'open';
+        results.innerHTML = `
+          <div class="match-note">${escapeHtml(match.message)}</div>
+          ${match.helpers.map(helperRow).join('')}`;
+      } catch (error) {
+        results.innerHTML = '<div class="match-note">Could not find helpers right now.</div>';
+        showToast(error.message, true);
+      }
+    }
+
+    byId('requestForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const button = byId('submitBtn');
+      button.disabled = true;
+      button.textContent = 'Analyzing request…';
+
+      const request = {
+        description: byId('description').value.trim(),
+        location: byId('location').value.trim(),
+        name: byId('name').value.trim() || 'Anonymous',
+        contact: byId('contact').value.trim() || null,
+        stay_anonymous: byId('anon').checked,
+        category_override: byId('categoryOverride').value || null,
+      };
+
+      try {
+        const postedRequest = await fetchJson(`${API}/api/requests`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(request),
+        });
+
+        event.target.reset();
+        await loadRequests();
+
+        showToast(
+          `Posted as ${categoryLabels[postedRequest.category]} · ${postedRequest.urgency} urgency`,
+        );
+
+        if (postedRequest.is_possible_emergency) {
+          byId('emergencyModal').classList.add('open');
+        }
+      } catch (error) {
+        showToast(error.message, true);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = '<span>Analyze & post request</span><span aria-hidden="true">→</span>';
+      }
+    });
+
+    byId('helperForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const selectedCategories = Array.from(byId('hcategories').selectedOptions)
+        .map((option) => option.value);
+
+      if (!selectedCategories.length) {
+        showToast('Select at least one way you can help.', true);
+        return;
+      }
+
+      const button = byId('helperBtn');
+      button.disabled = true;
+
+      const helper = {
+        name: byId('hname').value.trim(),
+        location: byId('hlocation').value.trim(),
+        contact: byId('hcontact').value.trim(),
+        categories: selectedCategories,
+        blood_type: byId('hblood').value || null,
+      };
+
+      try {
+        await fetchJson(`${API}/api/helpers`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(helper),
+        });
+
+        event.target.reset();
+        byId('helperPanel').open = false;
+        showToast('Welcome to the helper pool — thank you!');
+
+        const helpers = await fetchJson(`${API}/api/helpers`);
+        byId('helperCount').textContent = helpers.filter((item) => item.is_available).length;
+      } catch (error) {
+        showToast(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    byId('refreshBtn').addEventListener('click', loadRequests);
+    byId('filterStatus').addEventListener('change', loadRequests);
+    byId('filterCategory').addEventListener('change', loadRequests);
+    byId('closeEmergency').addEventListener('click', () => {
+      byId('emergencyModal').classList.remove('open');
+    });
+
+    async function startApp() {
+      await loadPageDetails();
+      await loadRequests();
+    }
+
+    startApp();
+  </script>
+</body>
+</html>

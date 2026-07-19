@@ -1,0 +1,76 @@
+[
+  {
+    "name": "Ravi Kumar",
+    "location": "Kakinada",
+    "contact": "9876500001",
+    "categories": ["blood_donor"],
+    "blood_type": "O-",
+    "notes": "Available weekends, donated 3 times before.",
+    "rating": 4.8,
+    "completed_matches": 3
+  },
+  {
+    "name": "Sita Devi",
+    "location": "Kakinada",
+    "contact": "9876500002",
+    "categories": ["food", "volunteer_support"],
+    "notes": "Runs a small community kitchen, can arrange meals same-day.",
+    "rating": 4.9,
+    "completed_matches": 12
+  },
+  {
+    "name": "Arjun Rao",
+    "location": "Rajahmundry",
+    "contact": "9876500003",
+    "categories": ["transport"],
+    "notes": "Owns a car, available evenings and weekends.",
+    "rating": 4.5,
+    "completed_matches": 7
+  },
+  {
+    "name": "Lakshmi Prasanna",
+    "location": "Kakinada",
+    "contact": "9876500004",
+    "categories": ["books_education", "volunteer_support"],
+    "notes": "Retired teacher, has spare textbooks grades 6-10.",
+    "rating": 5.0,
+    "completed_matches": 5
+  },
+  {
+    "name": "Mahesh Babu (Volunteer)",
+    "location": "Kakinada",
+    "contact": "9876500005",
+    "categories": ["volunteer_support", "shelter_housing"],
+    "notes": "Coordinates a local NGO, can mobilize small teams quickly.",
+    "rating": 4.7,
+    "completed_matches": 20
+  },
+  {
+    "name": "Dr. Priya Nair",
+    "location": "Visakhapatnam",
+    "contact": "9876500006",
+    "categories": ["medical_supplies", "emotional_support"],
+    "notes": "Retired nurse, keeps a small stock of basic medical equipment on loan.",
+    "rating": 4.9,
+    "completed_matches": 9
+  },
+  {
+    "name": "Kiran Reddy",
+    "location": "Kakinada",
+    "contact": "9876500007",
+    "categories": ["blood_donor"],
+    "blood_type": "A+",
+    "notes": "First-time donor, verified by local blood bank.",
+    "rating": 4.6,
+    "completed_matches": 1
+  },
+  {
+    "name": "Fatima Sheikh",
+    "location": "Kakinada",
+    "contact": "9876500008",
+    "categories": ["financial_assistance", "volunteer_support"],
+    "notes": "Manages a small community relief fund, case-by-case basis.",
+    "rating": 4.8,
+    "completed_matches": 15
+  }
+]
